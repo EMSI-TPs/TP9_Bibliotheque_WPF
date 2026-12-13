@@ -1,0 +1,153 @@
+<Window x:Class="TP9_Bibliotheque_WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestion de bibliothèque - TP 9" Height="760" Width="1180"
+        MinHeight="650" MinWidth="950" WindowStartupLocation="CenterScreen"
+        Background="#F8FAFC">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border Background="#1E3A5F" CornerRadius="10" Padding="18" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="Gestion de bibliothèque" FontSize="25" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="TP 9 · Interfaces graphiques WPF · C#" Foreground="#DCE8F5" Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <TabControl x:Name="tabPrincipal" Grid.Row="1" Background="White">
+            <TabItem Header="📚 Livres">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" Background="#F1F5F9" CornerRadius="8" Padding="10" Margin="0,0,0,8">
+                        <StackPanel>
+                            <TextBlock Text="Filtres" FontWeight="Bold" FontSize="15" Margin="4"/>
+                            <WrapPanel VerticalAlignment="Center">
+                                <TextBlock Text="Titre :" VerticalAlignment="Center" Margin="4"/>
+                                <TextBox x:Name="txtFiltreTitre" Width="170" TextChanged="txtFiltreTitre_TextChanged"/>
+                                <TextBlock Text="Auteur :" VerticalAlignment="Center" Margin="8,4,0,4"/>
+                                <ComboBox x:Name="cbFiltreAuteur" Width="220" DisplayMemberPath="Libelle" SelectionChanged="cbFiltreAuteur_SelectionChanged"/>
+                                <TextBlock Text="Du :" VerticalAlignment="Center" Margin="8,4,0,4"/>
+                                <DatePicker x:Name="dpDateDebut" Width="135"/>
+                                <TextBlock Text="Au :" VerticalAlignment="Center" Margin="4"/>
+                                <DatePicker x:Name="dpDateFin" Width="135"/>
+                                <Button Content="Filtrer par dates" Click="btnFiltrerDates_Click" Background="#DBEAFE"/>
+                                <Button Content="Réinitialiser" Click="btnReinitialiser_Click"/>
+                            </WrapPanel>
+                            <Separator Margin="4,8"/>
+                            <WrapPanel VerticalAlignment="Center">
+                                <TextBlock Text="Trier par :" VerticalAlignment="Center" Margin="4"/>
+                                <ComboBox x:Name="cbTri" Width="150" SelectedIndex="0">
+                                    <ComboBoxItem Content="Titre"/>
+                                    <ComboBoxItem Content="Nombre de pages"/>
+                                    <ComboBoxItem Content="Prix"/>
+                                </ComboBox>
+                                <Button Content="↑ Ascendant" Click="btnTriAsc_Click" Background="#DCFCE7"/>
+                                <Button Content="↓ Descendant" Click="btnTriDesc_Click" Background="#FEE2E2"/>
+                                <Button Content="+ Nouveau livre" Click="btnNouveauLivre_Click" Background="#1E3A5F" Foreground="White"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid x:Name="dgLivres" Grid.Row="1" SelectionChanged="dgLivres_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding ID}" Width="55"/>
+                            <DataGridTextColumn Header="Titre" Binding="{Binding Titre}" Width="*"/>
+                            <DataGridTextColumn Header="Auteur" Binding="{Binding NomAuteur}" Width="180"/>
+                            <DataGridTextColumn Header="Pages" Binding="{Binding NbPages}" Width="85"/>
+                            <DataGridTextColumn Header="Date de publication" Binding="{Binding DatePublication, StringFormat={}{0:dd/MM/yyyy}}" Width="150"/>
+                            <DataGridTextColumn Header="Prix (DH)" Binding="{Binding Prix, StringFormat={}{0:N2}}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Border Grid.Row="2" Background="#E2E8F0" CornerRadius="8" Padding="12" Margin="0,8,0,0">
+                        <DockPanel>
+                            <TextBlock x:Name="lblTotalLivres" Text="Nombre total de livres : 0" FontWeight="SemiBold" DockPanel.Dock="Left"/>
+                            <TextBlock x:Name="lblMoyennePrix" Text="Moyenne des prix : 0,00 DH" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="✍ Auteurs">
+                <Grid Margin="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="3*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="#F1F5F9" CornerRadius="8" Padding="14" Margin="4">
+                        <StackPanel>
+                            <TextBlock Text="Gestion des auteurs" FontSize="18" FontWeight="Bold" Margin="4,4,4,14"/>
+                            <TextBlock Text="Nom de l'auteur"/>
+                            <TextBox x:Name="txtAuteurNom"/>
+                            <WrapPanel Margin="0,12,0,0">
+                                <Button Content="Ajouter" Click="btnAjouterAuteur_Click" Background="#DCFCE7"/>
+                                <Button Content="Modifier" Click="btnModifierAuteur_Click" Background="#DBEAFE"/>
+                                <Button Content="Supprimer" Click="btnSupprimerAuteur_Click" Background="#FEE2E2"/>
+                                <Button Content="Vider" Click="btnViderAuteur_Click"/>
+                            </WrapPanel>
+                            <TextBlock Text="Sélectionnez un auteur dans la liste pour le modifier ou le supprimer."
+                                       TextWrapping="Wrap" Foreground="#64748B" Margin="4,14,4,4"/>
+                        </StackPanel>
+                    </Border>
+                    <DataGrid x:Name="dgAuteurs" Grid.Column="1" SelectionChanged="dgAuteurs_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding ID}" Width="80"/>
+                            <DataGridTextColumn Header="Nom" Binding="{Binding Nom}" Width="*"/>
+                            <DataGridTextColumn Header="Nombre de livres" Binding="{Binding NombreLivres}" Width="140"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="📝 Gestion des livres">
+                <Grid Margin="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="3*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="#F1F5F9" CornerRadius="8" Padding="14" Margin="4">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <TextBlock Text="Ajouter / modifier un livre" FontSize="18" FontWeight="Bold" Margin="4,4,4,12"/>
+                                <TextBlock Text="Titre"/>
+                                <TextBox x:Name="txtLivreTitre"/>
+                                <TextBlock Text="Auteur"/>
+                                <ComboBox x:Name="cbLivreAuteur" DisplayMemberPath="Nom"/>
+                                <TextBlock Text="Nombre de pages"/>
+                                <TextBox x:Name="txtLivrePages"/>
+                                <TextBlock Text="Date de publication"/>
+                                <DatePicker x:Name="dpLivreDate"/>
+                                <TextBlock Text="Prix (DH)"/>
+                                <TextBox x:Name="txtLivrePrix"/>
+                                <WrapPanel Margin="0,12,0,0">
+                                    <Button Content="Ajouter" Click="btnAjouterLivre_Click" Background="#DCFCE7"/>
+                                    <Button Content="Modifier" Click="btnModifierLivre_Click" Background="#DBEAFE"/>
+                                    <Button Content="Supprimer" Click="btnSupprimerLivre_Click" Background="#FEE2E2"/>
+                                    <Button Content="Vider" Click="btnViderLivre_Click"/>
+                                </WrapPanel>
+                                <TextBlock Text="Astuce : sélectionnez un livre dans le tableau pour charger ses informations."
+                                           TextWrapping="Wrap" Foreground="#64748B" Margin="4,12,4,4"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                    <DataGrid x:Name="dgLivresCrud" Grid.Column="1" SelectionChanged="dgLivresCrud_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding ID}" Width="55"/>
+                            <DataGridTextColumn Header="Titre" Binding="{Binding Titre}" Width="*"/>
+                            <DataGridTextColumn Header="Auteur" Binding="{Binding NomAuteur}" Width="130"/>
+                            <DataGridTextColumn Header="Pages" Binding="{Binding NbPages}" Width="70"/>
+                            <DataGridTextColumn Header="Date" Binding="{Binding DatePublication, StringFormat={}{0:dd/MM/yyyy}}" Width="105"/>
+                            <DataGridTextColumn Header="Prix" Binding="{Binding Prix, StringFormat={}{0:N2}}" Width="80"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
